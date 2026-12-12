@@ -41,6 +41,11 @@ public class WrittenBookHelpers {
     public static ClientBookData makeClientBookData(WrittenBookDataHolder dataHolder) {
         ClientBookData bookData = new ClientBookData();
         BookViewScreen.BookAccess access = BookViewScreen.BookAccess.fromItem(dataHolder.getBook());
+        if (access == null) {
+            // The stack isn't a book with content (for example, a written book whose content component was removed).
+            // Treat it as an empty book so the lectern can still render without throwing on every sync.
+            return bookData;
+        }
         bookData.renderables.add(new BookTextRenderer(isLeftPage -> {
             int rightMod = isLeftPage ? 0 : 1;
             return access.getPage(dataHolder.getData().getLeftPageIndex() + rightMod);
