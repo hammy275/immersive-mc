@@ -14,9 +14,18 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 
+import java.util.Set;
+
 public class VisualWorkbenchHandler extends TCCraftingStationHandler {
 
-    private static final String visualWorkbenchClass = "fuzs.visualworkbench.world.level.block.CraftingTableWithInventoryBlock";
+    /**
+     * Classes for Visual Workbench's crafting table that replaces the vanilla crafting table. Different class names
+     * are used on different Minecraft versions.
+     */
+    private static final Set<String> visualWorkbenchClasses = Set.of(
+            "fuzs.visualworkbench.world.level.block.CraftingTableWithInventoryBlock",
+            "fuzs.visualworkbench.common.world.level.block.CraftingTableWithInventoryBlock"
+    );
 
     @Override
     public boolean isDirtyForClientSync(ServerPlayer tracker, BlockPos pos) {
@@ -34,7 +43,7 @@ public class VisualWorkbenchHandler extends TCCraftingStationHandler {
     @Override
     public boolean isValidBlock(BlockPos pos, Level level) {
         Block block = level.getBlockState(pos).getBlock();
-        return (CraftingHandler.isCraftingTableBlock(block) || block.getClass().getName().equals(visualWorkbenchClass))
+        return (CraftingHandler.isCraftingTableBlock(block) || visualWorkbenchClasses.contains(block.getClass().getName()))
                 && level.getBlockEntity(pos) instanceof Container;
     }
 
