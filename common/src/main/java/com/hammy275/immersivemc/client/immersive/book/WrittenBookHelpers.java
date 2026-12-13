@@ -47,11 +47,13 @@ public class WrittenBookHelpers {
     public static ClientBookData makeClientBookData(WrittenBookDataHolder dataHolder) {
         ClientBookData bookData = new ClientBookData();
         BookViewScreen.BookAccess access = BookViewScreen.BookAccess.fromItem(dataHolder.getBook());
-        bookData.renderables.add(new BookTextRenderer(isLeftPage -> {
-            int rightMod = isLeftPage ? 0 : 1;
-            return access.getPage(dataHolder.getData().getLeftPageIndex() + rightMod);
-        }, textStackScaleSize, new Vec3(0, 1, 0)));
-        bookData.setMaxLeftPageIndex(Math.max(access.getPageCount() - 1, 0));
+        if (access != null) {
+            bookData.renderables.add(new BookTextRenderer(isLeftPage -> {
+                int rightMod = isLeftPage ? 0 : 1;
+                return access.getPage(dataHolder.getData().getLeftPageIndex() + rightMod);
+            }, textStackScaleSize, new Vec3(0, 1, 0)));
+            bookData.setMaxLeftPageIndex(Math.max(access.getPageCount() - 1, 0));
+        }
         return bookData;
     }
 
